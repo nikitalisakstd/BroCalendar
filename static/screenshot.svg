@@ -1,0 +1,47 @@
+<svg width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F1419"/>
+      <stop offset="1" stop-color="#0B0D10"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#66E2D5"/>
+      <stop offset="1" stop-color="#25C4B2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <g transform="translate(160,120)">
+    <rect width="1280" height="760" rx="20" fill="#0E1317" stroke="#1b232b" stroke-width="2"/>
+    <rect x="24" y="24" width="520" height="56" rx="12" fill="#0B0D10" stroke="#1b232b"/>
+    <rect x="560" y="24" width="696" height="56" rx="12" fill="#0B0D10" stroke="#1b232b"/>
+    <!-- Calendar grid -->
+    <g transform="translate(24,100)">
+      <g fill="#0B0D10" stroke="#1b232b">
+        <rect x="0" y="0" width="1232" height="560" rx="12"/>
+      </g>
+      <!-- Columns -->
+      <g stroke="#1b232b" stroke-width="1">
+        <path d="M176 0 V560"/>
+        <path d="M352 0 V560"/>
+        <path d="M528 0 V560"/>
+        <path d="M704 0 V560"/>
+        <path d="M880 0 V560"/>
+        <path d="M1056 0 V560"/>
+      </g>
+      <!-- Events -->
+      <g>
+        <rect x="24" y="60" width="240" height="60" rx="10" fill="url(#brand)"/>
+        <rect x="200" y="180" width="220" height="60" rx="10" fill="#8AB4FF"/>
+        <rect x="540" y="140" width="200" height="60" rx="10" fill="url(#brand)"/>
+        <rect x="760" y="280" width="240" height="60" rx="10" fill="#8AB4FF"/>
+        <rect x="980" y="420" width="220" height="60" rx="10" fill="url(#brand)"/>
+      </g>
+    </g>
+    <!-- Chat panel -->
+    <g transform="translate(976,100)">
+      <rect x="256" y="0" width="0" height="0" fill="none"/>
+    </g>
+  </g>
+</svg>
+
+

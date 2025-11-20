@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BroCalendar - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #1e1e1e;
+            color: #dcddde;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            position: relative;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: #2f3136;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #202225;
+            transition: transform 0.3s ease;
+            z-index: 100;
+        }
+
+        .sidebar.mobile-hidden {
+            transform: translateX(-100%);
+        }
+
+        .sidebar-header {
+            padding: 16px;
+            background: #2f3136;
+            border-bottom: 1px solid #202225;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #dcddde;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+
+        .menu-toggle:hover {
+            color: #fff;
+        }
+
+        .sidebar-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #5865f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-name {
+            font-size: 14px;
+            color: #dcddde;
+            flex: 1;
+        }
+
+        .logout-btn {
+            background: #5865f2;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            width: 100%;
+        }
+
+        .logout-btn:hover {
+            background: #4752c4;
+        }
+
+        .groups-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .group-item {
+            padding: 8px 12px;
+            margin: 2px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .group-item:hover {
+            background: #3c3f44;
+        }
+
+        .group-item.active {
+            background: #5865f2;
+        }
+
+        .group-item-name {
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .group-item-id {
+            font-size: 10px;
+            color: #72767d;
+            font-family: monospace;
+            margin-top: 4px;
+            word-break: break-all;
+        }
+
+        .group-item-role {
+            font-size: 11px;
+            color: #b9bbbe;
+            margin-top: 2px;
+        }
+
+        .create-group-btn {
+            margin: 8px;
+            padding: 10px;
+            background: #5865f2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .create-group-btn:hover {
+            background: #4752c4;
+        }
+
+        .join-group-section {
+            padding: 8px;
+            border-top: 1px solid #202225;
+        }
+
+        .join-group-input {
+            width: 100%;
+            padding: 8px;
+            background: #40444b;
+            border: none;
+            border-radius: 4px;
+            color: #dcddde;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .join-group-btn {
+            width: 100%;
+            padding: 8px;
+            background: #5865f2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #36393f;
+        }
+
+        .main-header {
+            padding: 16px 24px;
+            background: #36393f;
+            border-bottom: 1px solid #202225;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #dcddde;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 4px 8px;
+            margin-right: 12px;
+        }
+
+        .mobile-menu-btn:hover {
+            color: #fff;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .main-header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .group-id-display {
+            font-size: 12px;
+            color: #72767d;
+            font-family: monospace;
+            margin-top: 4px;
+        }
+
+        .content-area {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Chat Section */
+        .chat-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #202225;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .message {
+            margin-bottom: 16px;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .message-sender {
+            font-weight: 600;
+            color: #fff;
+            margin-right: 8px;
+        }
+
+        .message-time {
+            font-size: 12px;
+            color: #72767d;
+        }
+
+        .message-content {
+            color: #dcddde;
+            line-height: 1.4;
+        }
+
+        .chat-input-area {
+            padding: 16px;
+            border-top: 1px solid #202225;
+        }
+
+        .chat-input-form {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px;
+            background: #40444b;
+            border: none;
+            border-radius: 4px;
+            color: #dcddde;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .chat-input {
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+        }
+
+        .chat-send-btn {
+            padding: 10px 20px;
+            background: #5865f2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .chat-send-btn:hover {
+            background: #4752c4;
+        }
+
+        /* Events Section */
+        .events-section {
+            width: 400px;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            background: #2f3136;
+        }
+
+        .events-header {
+            padding: 16px;
+            border-bottom: 1px solid #202225;
+        }
+
+        .events-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .events-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 8px;
+            background: #40444b;
+            color: #dcddde;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            background: #4f545c;
+        }
+
+        .tab-btn.active {
+            background: #5865f2;
+            color: white;
+        }
+
+        .create-event-btn {
+            display: none;
+        }
+
+        .create-event-btn:hover {
+            background: #3ca374 !important;
+        }
+
+        .propose-event-btn {
+            width: 100%;
+            padding: 10px;
+            background: #5865f2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .propose-event-btn:hover {
+            background: #4752c4;
+        }
+
+        .events-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .event-card {
+            background: #40444b;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .event-card.confirmed {
+            border-left: 4px solid #43b581;
+        }
+
+        .finalize-btn {
+            margin-top: 8px;
+            padding: 6px 12px;
+            background: #43b581;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            width: 100%;
+        }
+
+        .finalize-btn:hover {
+            background: #3ca374;
+        }
+
+        .calendar-event {
+            background: #40444b;
+            border-left: 4px solid #43b581;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .calendar-event-title {
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .calendar-event-time {
+            font-size: 12px;
+            color: #b9bbbe;
+            margin-bottom: 4px;
+        }
+
+        .calendar-event-description {
+            font-size: 13px;
+            color: #dcddde;
+            margin-top: 6px;
+        }
+
+        .event-title {
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .event-time {
+            font-size: 12px;
+            color: #b9bbbe;
+            margin-bottom: 12px;
+        }
+
+        .event-votes {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .vote-btn {
+            flex: 1;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .vote-btn.yes {
+            background: #43b581;
+            color: white;
+        }
+
+        .vote-btn.yes:hover {
+            background: #3ca374;
+        }
+
+        .vote-btn.yes.active {
+            background: #2d7d4f;
+        }
+
+        .vote-btn.no {
+            background: #f04747;
+            color: white;
+        }
+
+        .vote-btn.no:hover {
+            background: #d84040;
+        }
+
+        .vote-btn.no.active {
+            background: #a83434;
+        }
+
+        .vote-btn.maybe {
+            background: #faa61a;
+            color: white;
+        }
+
+        .vote-btn.maybe:hover {
+            background: #e8951a;
+        }
+
+        .vote-btn.maybe.active {
+            background: #c77f15;
+        }
+
+        .vote-counts {
+            display: flex;
+            gap: 12px;
+            font-size: 11px;
+            color: #b9bbbe;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #101418;
+            border: 1px solid #1e3a5f;
+            border-radius: 8px;
+            padding: 24px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-header {
+            margin-bottom: 16px;
+        }
+
+        .modal-header h2 {
+            color: #fff;
+            font-size: 20px;
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modal-input {
+            padding: 10px;
+            background: #0b0d10;
+            border: 1px solid #1e3a5f;
+            border-radius: 4px;
+            color: #e8eef5;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: #3b6fa8;
+        }
+
+        .modal-input::placeholder {
+            color: #6b7a8a;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .modal-btn.primary {
+            background: linear-gradient(180deg, #66e2d5, #25c4b2);
+            color: white;
+            border: 1px solid #1e3a5f;
+            transition: all 0.2s ease;
+        }
+
+        .modal-btn.primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 226, 213, 0.3);
+        }
+
+        .modal-btn.secondary {
+            background: #1b232b;
+            color: #e8eef5;
+            border: 1px solid #1e3a5f;
+            transition: all 0.2s ease;
+        }
+
+        .modal-btn.secondary:hover {
+            background: #252d36;
+            border-color: #2a4a6f;
+        }
+
+        .empty-state {
+            padding: 48px 24px;
+            text-align: center;
+            color: #72767d;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 8px;
+            color: #b9bbbe;
+        }
+
+        /* Login Form */
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #1e1e1e;
+        }
+
+        .login-box {
+            background: #101418;
+            border: 1px solid #1e3a5f;
+            padding: 32px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .login-box h1 {
+            color: #fff;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .login-input {
+            padding: 12px;
+            background: #0b0d10;
+            border: 1px solid #1e3a5f;
+            border-radius: 4px;
+            color: #e8eef5;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: #3b6fa8;
+        }
+
+        .login-input::placeholder {
+            color: #6b7a8a;
+        }
+
+        .login-btn {
+            padding: 12px;
+            background: linear-gradient(180deg, #66e2d5, #25c4b2);
+            color: white;
+            border: 1px solid #1e3a5f;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 226, 213, 0.3);
+        }
+
+        .error-message {
+            color: #f04747;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* Requests section for admins */
+        .requests-section {
+            padding: 16px;
+            border-top: 1px solid #202225;
+            max-height: 200px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .requests-header {
+            font-size: 12px;
+            font-weight: 600;
+            color: #b9bbbe;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .request-item {
+            background: #40444b;
+            padding: 8px;
+            border-radius: 4px;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .request-user {
+            font-size: 12px;
+            color: #dcddde;
+        }
+
+        .request-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .request-btn {
+            padding: 4px 8px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .request-btn.approve {
+            background: #43b581;
+            color: white;
+        }
+
+        .request-btn.reject {
+            background: #f04747;
+            color: white;
+        }
+
+        /* Mobile overlay */
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+        }
+
+        .mobile-overlay.active {
+            display: block;
+        }
+
+        /* Responsive design */
+        /* Tablets (768px - 1024px) */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .events-section {
+                width: 320px;
+                min-width: 280px;
+            }
+
+            .main-header {
+                padding: 12px 16px;
+            }
+
+            .main-header h1 {
+                font-size: 18px;
+            }
+        }
+
+        /* Mobile devices (< 768px) */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100vh;
+                width: 280px;
+                max-width: 85vw;
+                z-index: 1000;
+                transform: translateX(-100%);
+                border-right: none;
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .mobile-overlay.active {
+                display: block;
+            }
+
+            .main-content {
+                width: 100%;
+            }
+
+            .main-header {
+                padding: 12px 16px;
+            }
+
+            .main-header h1 {
+                font-size: 16px;
+            }
+
+            .group-id-display {
+                font-size: 10px;
+            }
+
+            .content-area {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .chat-section {
+                width: 100%;
+                min-height: 400px;
+                max-height: 60vh;
+                border-right: none;
+                border-bottom: 1px solid #202225;
+            }
+
+            .chat-messages {
+                padding: 12px;
+            }
+
+            .chat-input-area {
+                padding: 12px;
+            }
+
+            .events-section {
+                width: 100%;
+                min-width: 100%;
+                max-height: 40vh;
+                border-bottom: 1px solid #202225;
+            }
+
+            .events-header {
+                padding: 12px;
+            }
+
+            .events-list {
+                padding: 12px;
+            }
+
+            .event-card {
+                padding: 10px;
+            }
+
+            .event-votes {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .vote-btn {
+                width: 100%;
+            }
+
+            .modal-content {
+                border: 1px solid #1e3a5f;
+                width: 95%;
+                padding: 20px;
+                max-height: 85vh;
+            }
+
+            .modal-form {
+                gap: 10px;
+            }
+
+            .modal-input {
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+
+            .groups-list {
+                max-height: calc(100vh - 400px);
+            }
+
+            .join-group-section {
+                padding: 12px;
+            }
+
+            .requests-section {
+                max-height: 150px;
+            }
+        }
+
+        /* Small mobile devices (< 480px) */
+        @media (max-width: 480px) {
+            .sidebar {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .main-header h1 {
+                font-size: 14px;
+            }
+
+            .group-id-display {
+                font-size: 9px;
+                word-break: break-all;
+            }
+
+            .chat-section {
+                min-height: 300px;
+                max-height: 50vh;
+            }
+
+            .events-section {
+                max-height: 35vh;
+            }
+
+            .message {
+                margin-bottom: 12px;
+            }
+
+            .message-sender {
+                font-size: 14px;
+            }
+
+            .message-time {
+                font-size: 10px;
+            }
+
+            .message-content {
+                font-size: 14px;
+            }
+
+            .event-title {
+                font-size: 14px;
+            }
+
+            .event-time {
+                font-size: 11px;
+            }
+
+            .vote-btn {
+                font-size: 11px;
+                padding: 5px 10px;
+            }
+
+            .user-avatar {
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+            }
+
+            .user-name {
+                font-size: 12px;
+            }
+
+            .logout-btn {
+                font-size: 11px;
+                padding: 5px 10px;
+            }
+
+            .create-group-btn {
+                font-size: 13px;
+                padding: 8px;
+            }
+
+            .join-group-input {
+                font-size: 16px; /* Prevents zoom on iOS */
+                padding: 8px;
+            }
+
+            .join-group-btn {
+                font-size: 13px;
+                padding: 6px;
+            }
+        }
+
+        /* Landscape mobile orientation */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .chat-section {
+                max-height: 50vh;
+            }
+
+            .events-section {
+                max-height: 30vh;
+            }
+
+            .sidebar {
+                max-height: 100vh;
+                overflow-y: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-container">
+        <div class="login-box">
+            <h1>BroCalendar</h1>
+            <form id="login-form" class="login-form">
+                <input type="email" id="login-email" class="login-input" placeholder="Email" required>
+                <input type="password" id="login-password" class="login-input" placeholder="Password" required>
+                <button type="submit" class="login-btn">Увійти</button>
+                <div id="login-error" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+
+        <!-- Dashboard -->
+    <div id="dashboard" style="display: none;">
+        <!-- Mobile Overlay -->
+        <div class="mobile-overlay" id="mobile-overlay"></div>
+        
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Групи</h2>
+                <button class="menu-toggle" id="close-sidebar-btn">×</button>
+            </div>
+            <div style="padding: 8px 16px; border-bottom: 1px solid #202225;">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <div class="user-name" id="user-name">@user</div>
+                </div>
+                <button class="logout-btn" id="logout-btn">Вийти</button>
+            </div>
+            <button class="create-group-btn" id="create-group-btn">+ Створити групу</button>
+            <div class="groups-list" id="groups-list">
+                <!-- Groups will be populated here -->
+            </div>
+            <div class="join-group-section">
+                <input type="text" id="join-group-input" class="join-group-input" placeholder="@username або ID групи">
+                <button class="join-group-btn" id="join-group-btn">Приєднатися</button>
+            </div>
+            <!-- Requests section (visible only for admins) -->
+            <div id="requests-section" class="requests-section" style="display: none;">
+                <div class="requests-header">Запити на вступ</div>
+                <div id="requests-list"></div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="main-header">
+                <div class="header-content">
+                    <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+                    <div>
+                        <h1 id="group-name">Виберіть групу</h1>
+                        <div class="group-id-display" id="group-id-display"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="content-area">
+                <!-- Chat Section -->
+                <div class="chat-section">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="empty-state">
+                            <h3>Виберіть групу для початку спілкування</h3>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <form id="chat-form" class="chat-input-form">
+                            <input type="text" id="chat-input" class="chat-input" placeholder="Написати повідомлення..." disabled>
+                            <button type="submit" class="chat-send-btn" disabled>Відправити</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Events Section -->
+                <div class="events-section">
+                    <div class="events-header">
+                        <div class="events-tabs">
+                            <button class="tab-btn active" data-tab="proposals">Пропозиції</button>
+                            <button class="tab-btn" data-tab="calendar">Календар</button>
+                        </div>
+                        <button class="propose-event-btn" id="propose-event-btn" disabled>+ Запропонувати подію</button>
+                        <button class="create-event-btn" id="create-event-btn" disabled style="display: none; margin-top: 8px; width: 100%; padding: 10px; background: #43b581; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500;">+ Створити подію</button>
+                    </div>
+                    <div class="events-content">
+                        <div class="events-list" id="events-list">
+                            <div class="empty-state">
+                                <h3>Немає активних подій</h3>
+                            </div>
+                        </div>
+                        <div class="calendar-list" id="calendar-list" style="display: none;">
+                            <div class="empty-state">
+                                <h3>Немає подій в календарі</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Group Modal -->
+    <div id="create-group-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Створити групу</h2>
+            </div>
+            <form id="create-group-form" class="modal-form">
+                <input type="text" id="group-name-input" class="modal-input" placeholder="Назва групи" required>
+                <input type="text" id="group-desc-input" class="modal-input" placeholder="Опис (необов'язково)">
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn secondary" id="cancel-create-group">Скасувати</button>
+                    <button type="submit" class="modal-btn primary">Створити</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Propose Event Modal -->
+    <div id="propose-event-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Запропонувати подію</h2>
+            </div>
+            <form id="propose-event-form" class="modal-form">
+                <input type="text" id="event-title-input" class="modal-input" placeholder="Назва події" required>
+                <input type="datetime-local" id="event-start-input" class="modal-input" required>
+                <input type="datetime-local" id="event-end-input" class="modal-input" required>
+                <input type="text" id="event-desc-input" class="modal-input" placeholder="Опис (необов'язково)">
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn secondary" id="cancel-propose-event">Скасувати</button>
+                    <button type="submit" class="modal-btn primary">Запропонувати</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Event Modal (Admin only) -->
+    <div id="create-event-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Створити подію</h2>
+            </div>
+            <form id="create-event-form" class="modal-form">
+                <input type="text" id="create-event-title-input" class="modal-input" placeholder="Назва події" required>
+                <input type="datetime-local" id="create-event-start-input" class="modal-input" required>
+                <input type="datetime-local" id="create-event-end-input" class="modal-input" required>
+                <input type="text" id="create-event-desc-input" class="modal-input" placeholder="Опис (необов'язково)">
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn secondary" id="cancel-create-event">Скасувати</button>
+                    <button type="submit" class="modal-btn primary">Створити</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

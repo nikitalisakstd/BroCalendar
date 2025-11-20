@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BroCalendar — спільний календар для друзів і груп</title>
+    <meta name="description" content="BroCalendar — додаток для спільного планування: синхронізація з Google Календарем, групи, чат і розумні пропозиції часу. Поділитися календарем з друзями — легко." />
+    <meta name="keywords" content="додаток для спільного календаря, календар, яким можна поділитися, спільний календар, додаток для сімейного календаря, додаток для поширення розкладу, додаток для спільного планування, додаток зі спільним розкладом, спільний додаток-календар, додаток-календар для друзів, календар з друзями, поділитися календарем з друзями, спільні онлайн-календарі, соціальний додаток-календар, безкоштовні спільні онлайн-календарі" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="BroCalendar — спільний календар для друзів і груп" />
+    <meta property="og:description" content="Створюй групи, синхронізуй Google Календар і знаходь час для зустрічей у два кліки. Спільний календар з чатом — все в одному додатку." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://brocalendar.app" />
+    <meta property="og:image" content="https://brocalendar.app/og-image.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BroCalendar — спільний календар для друзів і груп" />
+    <meta name="twitter:description" content="Плануйте спільні події без хаосу в чатах. Синхронізація з Google Календарем, групи й чат." />
+    <meta name="twitter:image" content="https://brocalendar.app/og-image.png" />
+
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-wrap">
+        <a class="brand" href="/">
+          <img class="brand-logo" src="logo.svg" alt="Логотип BroCalendar" />
+          <span class="brand-name">BroCalendar</span>
+        </a>
+        <nav class="nav">
+          <a href="#features">Можливості</a>
+          <a href="#how">Як це працює</a>
+          <a href="#faq">FAQ</a>
+          <button class="btn btn--primary btn--sm" id="login-btn-header">Увійти</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <h1>Спільний календар для друзів, сімʼї та команд</h1>
+            <p class="hero-subtitle">
+              BroCalendar — соціальний додаток-календар, яким можна поділитися.
+              Створюй групи, синхронізуй розклади з Google Календарем
+              і миттєво знаходь спільний час для подій без нескінченних переписок.
+            </p>
+            <div class="hero-ctas">
+              <button class="btn btn--primary" id="register-btn-hero">Зареєструватися</button>
+              <button class="btn btn--ghost" id="login-btn-hero">Увійти</button>
+            </div>
+            <ul class="hero-bullets">
+              <li>Додаток для спільного планування й поділитися календарем</li>
+              <li>Спільні онлайн-календарі для друзів, пар і невеликих команд</li>
+              <li>Автоматичні пропозиції часу з урахуванням зайнятості</li>
+            </ul>
+          </div>
+          <div class="hero-art">
+            <div class="device">
+              <img src="screenshot.svg" alt="Скріншот BroCalendar" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <h2>Що вміє BroCalendar</h2>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="icon">📅</div>
+              <h3>Синхронізація з Google Календарем</h3>
+              <p>Тримай свої події актуальними. Додаток для поширення розкладу синхронізує твої календарі автоматично.</p>
+            </div>
+            <div class="feature-card">
+              <div class="icon">👥</div>
+              <h3>Групи та спільний доступ</h3>
+              <p>Створюй групи друзів, родини або команди. Спільний календар показує доступність кожного.</p>
+            </div>
+            <div class="feature-card">
+              <div class="icon">✨</div>
+              <h3>Розумні пропозиції часу</h3>
+              <p>Алгоритм аналізує зайнятість і пропонує найкращі вікна для зустрічі — в один клік.</p>
+            </div>
+            <div class="feature-card">
+              <div class="icon">💬</div>
+              <h3>Вбудований чат</h3>
+              <p>Обговорюй деталі прямо в групі: місце, час, формат. Менше перемикань, більше зустрічей.</p>
+            </div>
+            <div class="feature-card">
+              <div class="icon">🔔</div>
+              <h3>Нагадування та підтвердження</h3>
+              <p>Отримуй сповіщення, підтверджуй участь і не пропускай важливі події.</p>
+            </div>
+            <div class="feature-card">
+              <div class="icon">🔗</div>
+              <h3>Публічні та приватні посилання</h3>
+              <p>Ділись розкладом через безпечні посилання: публічні для анонсів, приватні для близьких.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how" class="section section--alt">
+        <div class="container">
+          <h2>Як це працює</h2>
+          <ol class="steps">
+            <li><strong>Підключи календарі</strong> — увійди через Google та дай доступ до своїх календарів.</li>
+            <li><strong>Створи групу</strong> — запроси друзів, сімʼю або колег за посиланням.</li>
+            <li><strong>Плануй</strong> — додай ідею події або діапазон дат, отримай найкращі варіанти.</li>
+            <li><strong>Узгодь деталі</strong> — спілкуйся в чаті, голосуй за місце та час.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section KPIs">
+        <div class="container kpis-grid">
+          <div class="kpi"><span class="kpi-num">2×</span><span class="kpi-label">швидше узгодження</span></div>
+          <div class="kpi"><span class="kpi-num">0</span><span class="kpi-label">хаосу в чатах</span></div>
+          <div class="kpi"><span class="kpi-num">1</span><span class="kpi-label">місце для планування</span></div>
+        </div>
+      </section>
+
+      <section id="cta" class="section cta">
+        <div class="container cta-wrap">
+          <div class="cta-text">
+            <h2>Почни користуватися BroCalendar</h2>
+            <p>Зареєструйся або увійди, щоб почати користуватися спільним календарем з друзями.</p>
+          </div>
+          <div class="cta-buttons">
+            <button class="btn btn--primary" id="register-btn-cta">Зареєструватися</button>
+            <button class="btn btn--ghost" id="login-btn-cta">Увійти</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section section--alt">
+        <div class="container">
+          <h2>Питання та відповіді</h2>
+          <div class="faq">
+            <details>
+              <summary>Чи безпечно підключати Google Календар?</summary>
+              <p>Так. Ми використовуємо офіційну авторизацію Google OAuth і доступ лише до необхідних даних календаря.</p>
+            </details>
+            <details>
+              <summary>Це безкоштовно?</summary>
+              <p>Базовий функціонал — безкоштовний. Пізніше зʼявляться Pro-можливості для команд.</p>
+            </details>
+            <details>
+              <summary>Чи можна поділитися календарем із друзями, які не в додатку?</summary>
+              <p>Так. Доступні публічні посилання на окремі календарі та події.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img class="brand-logo" src="logo.svg" alt="Логотип BroCalendar" />
+            <span class="brand-name">BroCalendar</span>
+          </a>
+          <p class="footer-copy">Спільні онлайн-календарі для друзів і груп.</p>
+        </div>
+        <div>
+          <h4>Продукт</h4>
+          <ul>
+            <li><a href="#features">Можливості</a></li>
+            <li><a href="#how">Як це працює</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Юридичне</h4>
+          <ul>
+            <li><a href="#">Умови використання</a></li>
+            <li><a href="#">Політика конфіденційності</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© <span id="year"></span> BroCalendar</span>
+      </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Увійти</h2>
+          <button class="modal-close" onclick="closeModal('login-modal')">&times;</button>
+        </div>
+        <form id="login-form-modal" class="modal-form">
+          <input type="email" id="login-email-modal" class="modal-input" placeholder="Email" required>
+          <input type="password" id="login-password-modal" class="modal-input" placeholder="Password" required>
+          <div id="login-error-modal" class="error-message"></div>
+          <div class="modal-actions">
+            <button type="button" class="modal-btn secondary" onclick="closeModal('login-modal')">Скасувати</button>
+            <button type="submit" class="modal-btn primary">Увійти</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Зареєструватися</h2>
+          <button class="modal-close" onclick="closeModal('register-modal')">&times;</button>
+        </div>
+        <form id="register-form-modal" class="modal-form">
+          <input type="text" id="register-username-modal" class="modal-input" placeholder="@username" required>
+          <input type="email" id="register-email-modal" class="modal-input" placeholder="Email" required>
+          <input type="password" id="register-password-modal" class="modal-input" placeholder="Password" required>
+          <div id="register-error-modal" class="error-message"></div>
+          <div class="modal-actions">
+            <button type="button" class="modal-btn secondary" onclick="closeModal('register-modal')">Скасувати</button>
+            <button type="submit" class="modal-btn primary">Зареєструватися</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <style>
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-content {
+        background: #101418;
+        border: 1px solid #1e3a5f;
+        border-radius: 8px;
+        padding: 32px;
+        width: 90%;
+        max-width: 400px;
+        position: relative;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      }
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+      .modal-header h2 {
+        margin: 0;
+        color: #e8eef5;
+      }
+      .modal-close {
+        background: none;
+        border: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: #b5c2d0;
+        line-height: 1;
+        transition: color 0.2s ease;
+      }
+      .modal-close:hover {
+        color: #e8eef5;
+      }
+      .modal-form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .modal-input {
+        padding: 12px;
+        border: 1px solid #1e3a5f;
+        border-radius: 4px;
+        font-size: 14px;
+        background: #0b0d10;
+        color: #e8eef5;
+        transition: border-color 0.2s ease;
+      }
+      .modal-input:focus {
+        outline: none;
+        border-color: #3b6fa8;
+      }
+      .modal-input::placeholder {
+        color: #6b7a8a;
+      }
+      .modal-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .modal-btn {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.2s ease;
+      }
+      .modal-btn.primary {
+        background: linear-gradient(180deg, #66e2d5, #25c4b2);
+        color: #ffffff;
+        border: 1px solid #1e3a5f;
+      }
+      .modal-btn.primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(102, 226, 213, 0.3);
+      }
+      .modal-btn.secondary {
+        background: #1b232b;
+        color: #e8eef5;
+        border: 1px solid #1e3a5f;
+      }
+      .modal-btn.secondary:hover {
+        background: #252d36;
+        border-color: #2a4a6f;
+      }
+      .error-message {
+        color: #f04747;
+        font-size: 14px;
+        margin-top: -8px;
+      }
+      .cta-buttons {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    </style>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
